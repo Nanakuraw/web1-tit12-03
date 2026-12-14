@@ -3,16 +3,17 @@
 @section('title', 'การ์ดถึง' . $to)
 
 @section('content')
-    <div class="card">
-        <h1>การ์ดอวดพร</h1>
+    <article class="greeting-card">
+        <p class="eyebrow">A new year, a new beginning</p>
+        <h1>สวัสดีปีใหม่</h1>
+        {{-- $to คือผู้รับ, $from คือผู้ส่ง และ $wish คือข้อความอวยพร --}}
+        <p class="recipient">ถึง {{ $to }}</p>
 
-        <h2>ถึง {{$to}} </h2>
+        <p class="wish">{{ $wish }}</p>
 
-        <p>{{ $wish }}</p>
+        <p class="sender">ด้วยความปรารถนาดี<br>จาก {{ $from }}</p>
 
-        <p>จาก {{$to}} </p>
-
-        <a href="{{ route('card.index')}}">สร้างการ์ดใหม่</a>
-    </div>
+        <a class="back-link" href="{{ route('card.index') }}">สร้างการ์ดใบใหม่</a>
+    </article>
     
-    @endsection
+@endsection

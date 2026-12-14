@@ -1,25 +1,32 @@
 @extends('layouts.app')
 
-@section('title', 'สร้างการ์ดอวยพร')
+@section('title', 'สร้างการ์ดอวยพรปีใหม่')
 
 @section('content')
-    <h1>สร้างการ์ดอวยพร</h1>
-    <form action="{{ route('card.index') }}" method="get">
-        <label for="">ส่งถึง</label>
-        <input type="text" name="to" require>
+    <section class="page-intro">
+        <p class="eyebrow">A little wish for 2027</p>
+        <h1>ส่งความสุขรับปีใหม่</h1>
+        <p>เขียนคำอวยพรดี ๆ แล้วส่งให้คนสำคัญของคุณ</p>
+    </section>
 
-        <br>
+    {{-- ส่งข้อมูลกลับไปที่หน้าแรกด้วย GET โดยใช้ name เป็นชื่อข้อมูลที่ Controller รับ --}}
+    <form class="greeting-form" action="{{ route('card.index') }}" method="get">
+        <div class="field">
+            <label for="to">ส่งถึง</label>
+            <input id="to" type="text" name="to" autocomplete="name" placeholder="ชื่อคนที่คุณอยากส่งคำอวยพรให้" required>
+        </div>
 
-        <label for="">จาก</label>
-        <input type="text" name="from" require>
-        
-        <br>
+        <div class="field">
+            <label for="from">จาก</label>
+            <input id="from" type="text" name="from" placeholder="ชื่อของคุณ" required>
+        </div>
 
-        <label for="">คำอวยพร</label>
-        <input type="text" name="wish" require>
+        <div class="field">
+            <label for="wish">คำอวยพร</label>
+            <textarea id="wish" name="wish" placeholder="ขอให้ปีใหม่นี้..." required></textarea>
+        </div>
 
-        <br>
-
-        <button type="summtit">สร้างการ์ด</button>
+        <button class="submit-button" type="submit">สร้างการ์ดอวยพร</button>
     </form>
+@endsection
 
